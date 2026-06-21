@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Приемная комиссия | Колледж</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #e9f0f5 0%, #dce5ec 100%);
+            padding: 16px;
+            padding-bottom: 40px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Шапка со светлым фоном, логотип слева, текст справа */
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4fa 100%);
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            border: 2px solid #1a73e8;
+            transition: all 0.2s ease;
+        }
+
+        /* Логотип */
+        .header-logo {
+            width: 90px;
+            height: 90px;
+            background-image: url('logo/log1-no-bg.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            flex-shrink: 0;
+            border-radius: 16px;
+        }
+
+        /* Текст справа от логотипа */
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            font-size: 20px;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #1a73e8;
+        }
+
+        .header-text p {
+            font-size: 13px;
+            color: #5f6368;
+        }
+
+        /* Сетка плашек */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* Карточка-плашка - единая стилистика для всех */
+        .card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            padding: 20px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(26, 115, 232, 0.2);
+        }
+
+        .card:active {
+            transform: scale(0.96);
+            background: linear-gradient(135deg, #e8f0fe 0%, #dce8fa 100%);
+            border-color: #1a73e8;
+            box-shadow: 0 2px 8px rgba(26, 115, 232, 0.2);
+        }
+
+        .card .emoji {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .card .title {
+            font-size: 14px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Панель с контентом */
+        .content-panel {
+            background: linear-gradient(135deg, #ffffff 0%, #fafcff 100%);
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+            border: 2px solid rgba(26, 115, 232, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-panel.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-panel h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-left: 4px solid #1a73e8;
+            padding-left: 12px;
+        }
+
+        .content-panel ul, .content-panel p {
+            margin-bottom: 12px;
+            line-height: 1.5;
+            color: #3c4043;
+            font-size: 14px;
+        }
+
+        .content-panel li {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #e8f0fe 0%, #dce8fa 100%);
+            border: 1px solid rgba(26, 115, 232, 0.3);
+            padding: 10px 16px;
+            border-radius: 24px;
+            font-size: 14px;
+            margin-top: 16px;
+            cursor: pointer;
+            width: 100%;
+            color: #1a73e8;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .close-btn:active {
+            background: linear-gradient(135deg, #d4e2fc 0%, #c0d4f5 100%);
+            transform: scale(0.98);
+        }
+
+        /* Стили для специальностей */
+        .specialty-section {
+            margin-bottom: 20px;
+        }
+        .specialty-section h4 {
+            color: #1a73e8;
+            margin-bottom: 8px;
+            margin-top: 12px;
+            font-size: 15px;
+        }
+        .specialty-item {
+            margin-bottom: 12px;
+            padding-left: 8px;
+            border-left: 3px solid #1a73e8;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .grid {
+                gap: 8px;
+            }
+            .card {
+                padding: 14px 8px;
+            }
+            .card .emoji {
+                font-size: 28px;
+            }
+            .card .title {
+                font-size: 12px;
+            }
+            .header-logo {
+                width: 65px;
+                height: 65px;
+            }
+            .header-text h1 {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Шапка с обводкой и логотипом -->
+    <div class="header">
+        <div class="header-logo"></div>
+        <div class="header-text">
+            <h1>Приемная комиссия</h1>
+            <p>всё для поступления в одном окне</p>
+        </div>
+    </div>
+
+    <!-- Сетка из 8 плашек (Контакты - 2-е место, Профессионалитет - последний) -->
+    <div class="grid">
+        <div class="card" onclick="showContent('directions')">
+            <div class="emoji">📚</div>
+            <div class="title">Направления</div>
+        </div>
+        <div class="card" onclick="showContent('contacts')">
+            <div class="emoji">📞</div>
+            <div class="title">Контакты</div>
+        </div>
+        <div class="card" onclick="showContent('scores')">
+            <div class="emoji">📊</div>
+            <div class="title">Средние баллы</div>
+        </div>
+        <div class="card" onclick="showContent('docs')">
+            <div class="emoji">📄</div>
+            <div class="title">Документы</div>
+        </div>
+        <div class="card" onclick="showContent('exams')">
+            <div class="emoji">✍️</div>
+            <div class="title">Вступительные испытания</div>
+        </div>
+        <div class="card" onclick="showContent('courses')">
+            <div class="emoji">🎓</div>
+            <div class="title">Подготовительные курсы</div>
+        </div>
+        <div class="card" onclick="showContent('faq')">
+            <div class="emoji">❓</div>
+            <div class="title">Вопросы-ответы</div>
+        </div>
+        <div class="card" onclick="showContent('prof')">
+            <div class="emoji">⚡</div>
+            <div class="title">Профессионалитет</div>
+        </div>
+    </div>
+
+    <!-- Контентная панель -->
+    <div id="contentPanel" class="content-panel"></div>
+
+</div>
+
+<script>
+    const contentData = {
+        directions: {
+            title: "📚 Направления подготовки",
+            body: `
+                <div class="specialty-section">
+                    <h4>Специальности:</h4>
+                    <div class="specialty-item"><strong>13.02.01 Тепловые электрические станции</strong> – база 9 классов (срок обучения 3 года 10 месяцев)</div>
+                    <div class="specialty-item"><strong>13.02.02 Теплоснабжение и теплотехническое оборудование</strong> - база 9 классов (срок обучения 3 года 10 месяцев)</div>
+                    <div class="specialty-item"><strong>13.02.12 Электрические станции, сети, их релейная защита и автоматизация</strong> (направление «Электрические станции, сети и системы» и направление «Релейная защита и автоматизация электроэнергетических систем») - база 9 и 11 классов (срок обучения на базе 9 классов - 3 года 10 месяцев, срок обучения на базе 11 классов - 2 года 10 месяцев)</div>
+                    <div class="specialty-item"><strong>20.02.01 Экологическая безопасность природных комплексов</strong> - база 9 классов (срок обучения 2 года 10 месяцев)</div>
+
+                    <h4>Профессии (только очное обучение):</h4>
+                    <div class="specialty-item"><strong>13.01.10 Электромонтер по ремонту и обслуживанию электрооборудования (по отраслям)</strong> - база 9 классов (срок обучения 1 год 10 месяцев)</div>
+
+                    <h4>Заочное отделение (только платно):</h4>
+                    <div class="specialty-item"><strong>13.02.01 Тепловые электрические станции</strong> – (срок обучения на базе 11 классов - 3 года 10 месяцев)</div>
+                    <div class="specialty-item"><strong>13.02.12 Электрические станции, сети, их релейная защита и автоматизация</strong> – по направлениям (срок обучения на базе 11 классов - 3 года 10 месяцев, на базе 9 классов - 4 года 10 месяцев)</div>
+                    <div class="specialty-item"><strong>13.02.02 Теплоснабжение и теплотехническое оборудование</strong> - срок обучения на базе 11 классов - 3 года 10 месяцев)</div>
+                </div>
+            `
+        },
+        contacts: {
+            title: "📞 Контакты",
+            body: `
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color:#1a73e8; margin-bottom: 8px; font-size:15px;">Режим работы приемной комиссии</h4>
+                    <p>Понедельник-пятница с 9.00 до 17.00 час.<br>
+                    Суббота с 9.00 до 14.00 час.<br>
+                    Воскресенье – выходной</p>
+                    <p><strong>Телефон:</strong> <a href="tel:89918005414" style="color:#1a73e8; text-decoration:none;">8-991-800-54-14</a></p>
+                </div>
+                <div>
+                    <h4 style="color:#1a73e8; margin-bottom: 8px; font-size:15px;">Контакты приемной комиссии</h4>
+                    <p><strong>Теплухина Юлия Игоревна</strong> - ответственный секретарь приемной комиссии</p>
+                    <p><strong>Почта:</strong> <a href="mailto:energotehnikum@mail.ru?subject=Для приемной комиссии" style="color:#1a73e8; text-decoration:none;">energotehnikum@mail.ru</a> (с пометкой «Для приемной комиссии»)</p>
+                </div>
+            `
+        },
+        scores: {
+            title: "📊 Средние баллы (2025 год)",
+            body: `
+                <table style="width:100%; border-collapse:collapse;">
+                    <tr><th style="text-align:left; padding:8px 0; color:#1a73e8;">Направление</th><th style="text-align:left; padding:8px 0; color:#1a73e8;">Средний балл</th></tr>
+                    <tr><td style="padding:6px 0;">Тепловые электрические станции</td><td style="padding:6px 0;">4.2</td></tr>
+                    <tr><td style="padding:6px 0;">Теплоснабжение и теплотехническое оборудование</td><td style="padding:6px 0;">4.1</td></tr>
+                    <tr><td style="padding:6px 0;">Электрические станции и сети</td><td style="padding:6px 0;">4.4</td></tr>
+                    <tr><td style="padding:6px 0;">Экологическая безопасность</td><td style="padding:6px 0;">4.0</td></tr>
+                </table>
+                <p><em>Проходной балл может меняться в зависимости от конкурса</em></p>
+            `
+        },
+        docs: {
+            title: "📄 Документы для поступления",
+            body: `
+                <ul>
+                    <li>Заявление (заполняется при подаче)</li>
+                    <li>Паспорт гражданина РФ (копия + оригинал для сверки)</li>
+                    <li>Аттестат об основном общем образовании (9 классов) или диплом СПО</li>
+                    <li>СНИЛС</li>
+                    <li>4 фотографии 3×4</li>
+                    <li>Медицинская справка (086/у) — для некоторых специальностей</li>
+                </ul>
+                <p>📎 <a href="#" style="color:#1a73e8; text-decoration:none;">Скачать образец заявления (PDF)</a></p>
+            `
+        },
+        exams: {
+            title: "✍️ Вступительные испытания",
+            body: `
+                <ul>
+                    <li><strong>На базе 9 классов</strong> — конкурс аттестатов (без экзаменов)</li>
+                    <li><strong>На базе 11 классов / СПО</strong>: русский язык, математика, профильное испытание</li>
+                </ul>
+            `
+        },
+        courses: {
+            title: "🎓 Подготовительные курсы",
+            body: `
+                <ul>
+                    <li><strong>Русский язык</strong> — 8 занятий, 4000 ₽</li>
+                    <li><strong>Математика</strong> — 8 занятий, 4000 ₽</li>
+                    <li><strong>Комплексный курс</strong> — 6000 ₽</li>
+                </ul>
+                <p>📅 Старт групп: июнь, июль, август</p>
+            `
+        },
+        faq: {
+            title: "❓ Часто задаваемые вопросы",
+            body: `
+                <ul>
+                    <li><strong>Когда начинается прием?</strong> — с 20 июня по 15 августа</li>
+                    <li><strong>Нужно ли сдавать ЕГЭ?</strong> — Нет, поступление на базе среднего балла аттестата</li>
+                    <li><strong>Есть ли общежитие?</strong> — Да, предоставляется иногородним</li>
+                    <li><strong>Можно ли подать онлайн?</strong> — Да, через портал "Госуслуги"</li>
+                </ul>
+            `
+        },
+        prof: {
+            title: "⚡ Чем интересен проект «Профессионалитет»",
+            body: `
+                <h3 style="font-size:16px; margin:0 0 12px 0; color:#202124;">Для студентов, выбравших эти программы:</h3>
+                <ul>
+                    <li><strong>1.</strong> Наличие бюджетных мест.</li>
+                    <li><strong>2.</strong> Общежития для иногородних студентов.</li>
+                    <li><strong>3.</strong> Обучение на современном оборудовании, приобретенном специально под потребности проекта.</li>
+                    <li><strong>4.</strong> Приобретение профессиональных навыков и качеств для конкретных предприятий энергетической отрасли.</li>
+                    <li><strong>5.</strong> Уникальное содержание программ, в разработке которых участвуют специалисты с производства.</li>
+                    <li><strong>6.</strong> Гарантии трудоустройства и социальная поддержка от предприятий-работодателей (стипендии, программы поддержки, наставничество от работодателей).</li>
+                </ul>
+                <p>«Профессионалитет» направлен на то, чтобы максимально приблизить уровень образования обучающихся техникума к потребностям рынка и нацелен на модернизацию профессионального образования, в том числе посредством внедрения адаптивных, практико-ориентированных и гибких образовательных программ.</p>
+            `
+        }
+    };
+
+    function showContent(id) {
+        const panel = document.getElementById('contentPanel');
+        const data = contentData[id];
+
+        if (data) {
+            panel.innerHTML = `
+                <h3>${data.title}</h3>
+                ${data.body}
+                <button class="close-btn" onclick="closePanel()">✖️ Закрыть</button>
+            `;
+            panel.classList.add('show');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+
+    function closePanel() {
+        const panel = document.getElementById('contentPanel');
+        panel.classList.remove('show');
+        setTimeout(() => {
+            panel.innerHTML = '';
+        }, 300);
+    }
+</script>
+</body>
+</html>
